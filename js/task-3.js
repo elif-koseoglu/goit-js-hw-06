@@ -1,29 +1,34 @@
-class StringBuilder {
-  constructor(initialValue) {
-    this.value = initialValue;
+(() => {
+  class StringBuilder {
+    constructor(initialValue) {
+      this.value = initialValue;
+    }
+
+    getValue() {
+      return this.value;
+    }
+
+    padEnd(str) {
+      this.value = this.value + str;
+    }
+
+    padStart(str) {
+      this.value = str + this.value;
+    }
+
+    padBoth(str) {
+      this.padStart(str);
+      this.padEnd(str);
+    }
   }
 
-  getValue() {
-    return this.value;
-  }
+  const builder = new StringBuilder('.');
+  builder.padStart('^');
+  console.log(builder.getValue()); // "^."
 
-  padEnd(str) {
-    this.value = this.value + str;
-  }
+  builder.padEnd('^');
+  console.log(builder.getValue()); // "^.^"
 
-  padStart(str) {
-    this.value = str + this.value;
-  }
-
-  padBoth(str) {
-    this.padStart(str);
-    this.padEnd(str);
-  }
-}
-
-const storage = new Storage(['Nanitoids', 'Prolonger', 'Antigravitator']);
-console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator"]
-storage.addItem('Droid');
-console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator", "Droid"]
-storage.removeItem('Prolonger');
-console.log(storage.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
+  builder.padBoth('=');
+  console.log(builder.getValue()); // "=^.^="
+})();
