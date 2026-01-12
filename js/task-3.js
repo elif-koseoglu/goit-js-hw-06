@@ -1,34 +1,32 @@
-(() => {
-  class StringBuilder {
-    constructor(initialValue) {
-      this.value = initialValue;
-    }
-
-    getValue() {
-      return this.value;
-    }
-
-    padEnd(str) {
-      this.value = this.value + str;
-    }
-
-    padStart(str) {
-      this.value = str + this.value;
-    }
-
-    padBoth(str) {
-      this.padStart(str);
-      this.padEnd(str);
-    }
+class StringBuilder {
+  constructor(initialValue) {
+    this.value = initialValue;
   }
 
-  const builder = new StringBuilder('.');
-  builder.padStart('^');
-  console.log(builder.getValue()); // "^."
+  getValue() {
+    return this.value;
+  }
 
-  builder.padEnd('^');
-  console.log(builder.getValue()); // "^.^"
+  padEnd(str) {
+    this.value = this.value + str;
+  }
 
-  builder.padBoth('=');
-  console.log(builder.getValue()); // "=^.^="
-})();
+  padStart(str) {
+    this.value = str + this.value;
+  }
+
+  padBoth(str) {
+    this.padStart(str);
+    this.padEnd(str);
+  }
+}
+
+const builder = new StringBuilder('.');
+builder.padStart('^');
+console.log(builder.getValue()); // "^."
+
+builder.padEnd('^');
+console.log(builder.getValue()); // "^.^"
+
+builder.padBoth('=');
+console.log(builder.getValue()); // "=^.^="
